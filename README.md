@@ -266,6 +266,124 @@ The package includes hooks for all SDK modules:
 | **Address** | `useAddressAutocomplete`, `useValidateAddress` |
 | **Recently Viewed** | `useRecentlyViewed` |
 
+## Admin Hooks
+
+Full admin API coverage for building custom admin dashboards and mobile apps. All admin hooks use the `useAdmin*` naming convention.
+
+### Admin Authentication
+
+```tsx
+import { useAdminLogin, useAdminProfile, useAdminLogout } from '@spwig/react';
+
+const login = useAdminLogin();
+login.mutate(
+  { email: 'admin@store.com', password: 'secret' },
+  { onSuccess: (data) => storeToken(data.access) },
+);
+
+const { data: profile } = useAdminProfile();
+const logout = useAdminLogout();
+```
+
+### Admin Analytics
+
+```tsx
+import {
+  useAdminDashboard,
+  useAdminQuickStats,
+  useAdminSalesKpi,
+  useAdminTopProducts,
+  useAdminExportReport,
+} from '@spwig/react';
+
+const { data: dashboard } = useAdminDashboard();
+const { data: stats } = useAdminQuickStats();
+const { data: kpi } = useAdminSalesKpi('30d');
+const { data: topProducts } = useAdminTopProducts({ limit: 10 });
+
+// Export as CSV/PDF (returns BlobResponse)
+const exportReport = useAdminExportReport();
+exportReport.mutate({ type: 'sales', format: 'csv', period: '30d' });
+```
+
+### Admin Order Management
+
+```tsx
+import {
+  useAdminOrders,
+  useAdminOrder,
+  useAdminUpdateOrderStatus,
+  useAdminRefundOrder,
+  useAdminInvoicePdf,
+} from '@spwig/react';
+
+const { data } = useAdminOrders({ status: 'pending', page: 1 });
+const { data: order } = useAdminOrder('ORD-1234');
+
+const updateStatus = useAdminUpdateOrderStatus();
+updateStatus.mutate({ orderNumber: 'ORD-1234', data: { status: 'shipped' } });
+
+const refund = useAdminRefundOrder();
+refund.mutate({ orderNumber: 'ORD-1234', data: { amount: '25.00', reason: 'Damaged item' } });
+
+// Download invoice PDF (returns BlobResponse)
+const invoice = useAdminInvoicePdf();
+invoice.mutate('ORD-1234');
+```
+
+### Admin Products, Categories & Brands
+
+```tsx
+import {
+  useAdminProducts,
+  useAdminCreateProduct,
+  useAdminUploadProductImage,
+  useAdminCategories,
+  useAdminBrands,
+} from '@spwig/react';
+
+const { data } = useAdminProducts({ search: 'sneakers', page: 1 });
+const createProduct = useAdminCreateProduct();
+createProduct.mutate({ name: 'Blue Sneakers', price: '79.99', sku: 'SNK-001' });
+
+const uploadImage = useAdminUploadProductImage();
+uploadImage.mutate({ productId: 42, data: formData });
+```
+
+### Admin Bulk Operations
+
+```tsx
+import {
+  useAdminBulkPriceUpdate,
+  useAdminBulkOrderStatus,
+  useAdminBulkFulfill,
+} from '@spwig/react';
+
+const bulkPrice = useAdminBulkPriceUpdate();
+bulkPrice.mutate({ product_ids: [1, 2, 3], adjustment: '+10%' });
+
+const bulkFulfill = useAdminBulkFulfill();
+bulkFulfill.mutate({ order_numbers: ['ORD-1', 'ORD-2'], tracking: '...' });
+```
+
+### All Admin Modules
+
+| Module | Hooks |
+|--------|-------|
+| **Auth** | `useAdminLogin`, `useAdminVerify2fa`, `useAdminLogout`, `useAdminProfile`, `useAdminSsoConfig`, ... |
+| **Analytics** | `useAdminDashboard`, `useAdminQuickStats`, `useAdminSalesKpi`, `useAdminTopProducts`, `useAdminExportReport`, ... |
+| **Orders** | `useAdminOrders`, `useAdminOrder`, `useAdminUpdateOrderStatus`, `useAdminRefundOrder`, `useAdminInvoicePdf`, ... |
+| **Products** | `useAdminProducts`, `useAdminCreateProduct`, `useAdminUpdateProduct`, `useAdminUploadProductImage`, `useAdminProductVariants`, ... |
+| **Categories** | `useAdminCategories`, `useAdminCreateCategory`, `useAdminUploadCategoryImage`, `useAdminUploadCategoryBanner`, ... |
+| **Brands** | `useAdminBrands`, `useAdminCreateBrand`, `useAdminUpdateBrand`, `useAdminDeleteBrand` |
+| **Messages** | `useAdminMessages`, `useAdminMessageCounts`, `useAdminUnreadCount`, `useAdminReplyToMessage`, ... |
+| **Settings** | `useAdminSettings`, `useAdminLanguages`, `useAdminDevices`, `useAdminSessions`, `useAdminBranding`, ... |
+| **Wallets** | `useAdminWallets`, `useAdminCreditWallet`, `useAdminDebitWallet`, `useAdminFreezeWallet`, `useAdminTransactions`, ... |
+| **Staff** | `useAdminStaff`, `useAdminInviteStaff`, `useAdminUpdateStaff`, `useAdminDeleteStaff` |
+| **Roles** | `useAdminRoles`, `useAdminCreateRole`, `useAdminUpdateRole`, `useAdminPermissions` |
+| **Inventory** | `useAdminInventoryDashboard`, `useAdminLowStock`, `useAdminStockVelocity`, `useAdminReorderSuggestions`, ... |
+| **Bulk Ops** | `useAdminBulkStockAdjust`, `useAdminBulkPriceUpdate`, `useAdminBulkAssignCategory`, `useAdminBulkFulfill`, ... |
+
 ## SSR (Server-Side Rendering)
 
 The `@spwig/react/ssr` entry point provides helpers for Next.js App Router and similar frameworks.
@@ -348,7 +466,7 @@ const addToCart = useAddToCart();
 
 | Package | Version |
 |---------|---------|
-| `@spwig/sdk` | `>=1.1.0` |
+| `@spwig/sdk` | `>=1.3.0` |
 | `@tanstack/react-query` | `>=5.0.0` |
 | `react` | `>=18.0.0` |
 | `react-dom` | `>=18.0.0` |
