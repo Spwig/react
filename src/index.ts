@@ -306,3 +306,312 @@ export {
   useUserShares,
   useTrackShare,
 } from './hooks/use-social.js';
+
+// Admin Auth hooks
+export {
+  useAdminLogin,
+  useAdminVerify2fa,
+  useAdminRefreshToken,
+  useAdminLogout,
+  useAdminProfile,
+  useAdminRequestPasswordReset,
+  useAdminConfirmPasswordReset,
+  useAdminSsoConfig,
+} from './hooks/use-admin-auth.js';
+
+// Admin Analytics hooks
+export {
+  useAdminDashboard,
+  useAdminQuickStats,
+  useAdminSalesKpi,
+  useAdminTopProducts,
+  useAdminSalesComparison,
+  useAdminDailyStats,
+  useAdminProductAnalytics,
+  useAdminCustomerAnalytics,
+  useAdminCategoryAnalytics,
+  useAdminBrandAnalytics,
+  useAdminComparison,
+  useAdminExportReport,
+} from './hooks/use-admin-analytics.js';
+
+// Admin Orders hooks
+export {
+  useAdminOrders,
+  useAdminOrderCounts,
+  useAdminOrder,
+  useAdminUpdateOrderStatus,
+  useAdminUpdateTracking,
+  useAdminCancelOrder,
+  useAdminRefundOrder,
+  useAdminOrderNotes,
+  useAdminAddOrderNote,
+  useAdminInvoicePdf,
+  useAdminPackingSlipPdf,
+  useAdminPickListPdf,
+  useAdminBatchDocuments,
+} from './hooks/use-admin-orders.js';
+
+// Admin Products hooks
+export {
+  useAdminProducts,
+  useAdminProductCounts,
+  useAdminProduct,
+  useAdminProductBySku,
+  useAdminLowStockProducts,
+  useAdminWarehouses,
+  useAdminCreateProduct,
+  useAdminUpdateProduct,
+  useAdminDeleteProduct,
+  useAdminAdjustStock,
+  useAdminUpdateProductStatus,
+  useAdminUploadProductImage,
+  useAdminReorderImages,
+  useAdminDeleteProductImage,
+  useAdminSetPrimaryImage,
+  useAdminProductVariants,
+  useAdminCreateVariant,
+  useAdminUpdateVariant,
+  useAdminDeleteVariant,
+  useAdminAttributes,
+  useAdminCreateAttribute,
+  useAdminAssignAttributes,
+} from './hooks/use-admin-products.js';
+
+// Admin Categories hooks
+export {
+  useAdminCategories,
+  useAdminCategory,
+  useAdminCreateCategory,
+  useAdminUpdateCategory,
+  useAdminDeleteCategory,
+  useAdminUploadCategoryImage,
+  useAdminDeleteCategoryImage,
+  useAdminUploadCategoryBanner,
+  useAdminDeleteCategoryBanner,
+} from './hooks/use-admin-categories.js';
+
+// Admin Brands hooks
+export {
+  useAdminBrands,
+  useAdminBrand,
+  useAdminCreateBrand,
+  useAdminUpdateBrand,
+  useAdminDeleteBrand,
+} from './hooks/use-admin-brands.js';
+
+// Admin Messages hooks
+export {
+  useAdminMessages,
+  useAdminMessageCounts,
+  useAdminUnreadCount,
+  useAdminMessage,
+  useAdminUpdateMessageStatus,
+  useAdminReplyToMessage,
+} from './hooks/use-admin-messages.js';
+
+// Admin Settings hooks
+export {
+  useAdminSettings,
+  useAdminLanguages,
+  useAdminDevices,
+  useAdminRegisterDevice,
+  useAdminUnregisterDevice,
+  useAdminUpdatePushToken,
+  useAdminUpdateNotifications,
+  useAdminSessions,
+  useAdminRevokeSession,
+  useAdminBranding,
+  useAdminUpdateBranding,
+  useAdminUploadLogo,
+} from './hooks/use-admin-settings.js';
+
+// Admin Wallets hooks
+export {
+  useAdminWallets,
+  useAdminWallet,
+  useAdminCreditWallet,
+  useAdminDebitWallet,
+  useAdminFreezeWallet,
+  useAdminTransactions,
+  useAdminTransaction,
+} from './hooks/use-admin-wallets.js';
+
+// Admin Staff hooks
+export {
+  useAdminStaff,
+  useAdminInviteStaff,
+  useAdminUpdateStaff,
+  useAdminDeleteStaff,
+} from './hooks/use-admin-staff.js';
+
+// Admin Roles hooks
+export {
+  useAdminRoles,
+  useAdminCreateRole,
+  useAdminUpdateRole,
+  useAdminDeleteRole,
+  useAdminPermissions,
+} from './hooks/use-admin-roles.js';
+
+// Admin Inventory hooks
+export {
+  useAdminInventoryDashboard,
+  useAdminLowStock,
+  useAdminStockVelocity,
+  useAdminStockMovements,
+  useAdminReorderSuggestions,
+  useAdminInventorySettings,
+  useAdminUpdateInventorySettings,
+} from './hooks/use-admin-inventory.js';
+
+// Admin Bulk Operations hooks
+export {
+  useAdminBulkStockAdjust,
+  useAdminBulkPriceUpdate,
+  useAdminBulkAssignCategory,
+  useAdminBulkAssignTags,
+  useAdminBulkUpdateSale,
+  useAdminBulkOrderStatus,
+  useAdminBulkFulfill,
+} from './hooks/use-admin-bulk.js';
+
+// Vouchers & Gift Cards hooks
+export {
+  useValidateVoucher,
+  useVoucher,
+  useVouchers,
+  useCheckGiftCardBalance as useCheckGiftCardBalanceMutation,
+  useGiftCards,
+  useGiftCard,
+  useRedeemGiftCard,
+  useAppliedVouchers,
+  useCheckVoucherEligibility,
+  useCalculateVoucherDiscount,
+} from './hooks/use-vouchers.js';
+
+// Shipping & Tracking hooks
+export {
+  useShipments,
+  useShipment,
+  useOrderShipments,
+  useShipmentTracking,
+  useCarriers,
+  useCarrier,
+} from './hooks/use-shipping.js';
+
+// Tax hooks
+export {
+  useTaxRates,
+  useTaxRate,
+  useCalculateTax,
+  useTaxRatesByCountry,
+  useTaxPresets,
+} from './hooks/use-tax.js';
+
+// Health hooks
+export {
+  useHealthCheck,
+  useDetailedHealth,
+  useLivenessProbe,
+  useReadinessProbe,
+} from './hooks/use-health.js';
+
+// Admin Vouchers hooks
+export {
+  useAdminVouchers,
+  useAdminVoucher,
+  useAdminCreateVoucher,
+  useAdminVoucherUsageStats,
+  useAdminBulkGenerateVouchers,
+  useAdminVoucherUsage,
+  useAdminGiftCards,
+  useAdminGiftCard,
+  useAdminCreateGiftCard,
+  useAdminVoucherRestrictions,
+} from './hooks/use-admin-vouchers.js';
+
+// Admin Shipping hooks
+export {
+  useAdminCarriers,
+  useAdminCarrier,
+  useAdminCreateCarrier,
+  useAdminUpdateCarrier,
+  useAdminDeleteCarrier,
+  useAdminShipments,
+  useAdminShipment,
+  useAdminCreateShipment,
+  useAdminUpdateShipment,
+  useAdminShipmentTracking,
+  useAdminShippingProviders,
+  useAdminCreateShippingProvider,
+  useAdminTestShippingProvider,
+} from './hooks/use-admin-shipping.js';
+
+// Admin Pages hooks
+export {
+  useAdminPage,
+  useAdminPageSettings,
+  useAdminUpdatePageSettings,
+  useAdminCapturePageThumbnail,
+  useAdminPageElements,
+  useAdminPageElement,
+  useAdminElementConfig,
+  useAdminCreatePageElement,
+  useAdminUpdatePageElement,
+  useAdminDeletePageElement,
+  useAdminReorderPageElements,
+  useAdminPageVersions,
+  useAdminSavePageDraft,
+  useAdminPublishPage,
+  useAdminRevertPage,
+  useAdminVisibilityRules,
+  useAdminRuleGroups,
+} from './hooks/use-admin-pages.js';
+
+// Admin Media hooks
+export {
+  useAdminMediaAssets,
+  useAdminMediaAsset,
+  useAdminUploadMediaAsset,
+  useAdminUpdateMediaAsset,
+  useAdminDeleteMediaAsset,
+  useAdminMediaFolders,
+  useAdminMediaFolder,
+  useAdminCreateMediaFolder,
+  useAdminUpdateMediaFolder,
+  useAdminDeleteMediaFolder,
+  useAdminMediaTags,
+  useAdminMediaJobs,
+  useAdminMediaJob,
+} from './hooks/use-admin-media.js';
+
+// Admin Menus hooks
+export {
+  useAdminMenus,
+  useAdminMenu,
+  useAdminCreateMenu,
+  useAdminUpdateMenu,
+  useAdminDeleteMenu,
+  useAdminMenuPreview,
+  useAdminSaveMenuStructure,
+  useAdminMenuItems,
+  useAdminMenuItem,
+  useAdminCreateMenuItem,
+  useAdminUpdateMenuItem,
+  useAdminDeleteMenuItem,
+  useAdminReorderMenuItems,
+  useAdminMenuSources,
+  useAdminMenuTokens,
+} from './hooks/use-admin-menus.js';
+
+// Admin Currencies hooks
+export {
+  useAdminCurrencies,
+  useAdminActiveCurrencies,
+  useAdminActivateCurrencies,
+  useAdminDeactivateCurrencies,
+  useAdminReorderCurrencies,
+  useAdminUpdateCurrency,
+  useAdminBulkUpdateCurrencies,
+} from './hooks/use-admin-currencies.js';
