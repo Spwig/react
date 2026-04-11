@@ -78,3 +78,28 @@ export function useReportGeoCorrection(
     ...options,
   });
 }
+
+/**
+ * Track a page view via Spwig's GeoIP `/resolve/?page=...` endpoint.
+ *
+ * Uses `useMutation` rather than `useQuery` because we want to fire on
+ * navigation, not cache by URL. The backend creates / updates a
+ * `VisitorLocation` for this session and logs a `PageView`, feeding the
+ * admin shop dashboard's visitor analytics, traffic sources, geography,
+ * device breakdown, and conversion funnel.
+ *
+ * @example
+ * function PageViewTracker() {
+ *   const pathname = usePathname();
+ *   const trackPageView = useTrackPageView();
+ *   useEffect(() => { trackPageView.mutate(pathname); }, [pathname]);
+ *   return null;
+ * }
+ */
+export function useTrackPageView(options?: SpwigMutationOptions<GeoLocation, string>) {
+  const client = useSpwig();
+  return useMutation<GeoLocation, SpwigError, string>({
+    mutationFn: (page) => client.geoip.resolve({ page }),
+    ...options,
+  });
+}

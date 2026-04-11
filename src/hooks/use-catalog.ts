@@ -91,6 +91,31 @@ export function useProductAvailability(slug: string, options?: SpwigQueryOptions
   });
 }
 
+/**
+ * Explicitly track a product view (mutation hook).
+ *
+ * Use this on PDP mount when the page is cached (Next.js ISR, CDN edge,
+ * etc.) and you need each visitor's view to count even when no fresh
+ * server request is made. The hook silently increments
+ * `Product.views_count` and feeds the admin shop dashboard's funnel.
+ *
+ * @example
+ * function ProductViewTracker({ slug }: { slug: string }) {
+ *   const trackView = useTrackProductView();
+ *   useEffect(() => { trackView.mutate(slug); }, [slug]);
+ *   return null;
+ * }
+ */
+export function useTrackProductView(
+  options?: SpwigMutationOptions<{ success: boolean; views_count: number }, string>,
+) {
+  const client = useSpwig();
+  return useMutation<{ success: boolean; views_count: number }, SpwigError, string>({
+    mutationFn: (slug) => client.catalog.products.trackView(slug),
+    ...options,
+  });
+}
+
 // ─── Categories ───────────────────────────────────────────────────────────────
 
 /** Fetch a paginated category list. */

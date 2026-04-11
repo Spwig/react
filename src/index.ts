@@ -58,6 +58,7 @@ export {
   useCatalogStats,
   usePickupLocations,
   useCheckGiftCardBalance,
+  useTrackProductView,
 } from './hooks/use-catalog.js';
 
 // Cart hooks
@@ -232,6 +233,7 @@ export {
   useCountries,
   useSetGeoPreference,
   useReportGeoCorrection,
+  useTrackPageView,
 } from './hooks/use-geoip.js';
 
 // Recently Viewed hooks

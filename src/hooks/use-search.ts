@@ -1,12 +1,12 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
 import type {
-  SearchResult,
+  SearchResultsResponse,
+  TrackClickInput,
   AutocompleteSuggestion,
   TrendingSearch,
   SearchParams,
   SearchSettings,
   SearchEngine,
-  PaginatedResponse,
   SpwigError,
 } from '@spwig/sdk';
 import { useSpwig } from '../context.js';
@@ -14,9 +14,9 @@ import { spwigKeys } from '../query-keys.js';
 import type { SpwigQueryOptions, SpwigMutationOptions } from '../types.js';
 
 /** Perform a full-text search. Only executes when `q` has 2+ characters. */
-export function useSearch(params: SearchParams, options?: SpwigQueryOptions<PaginatedResponse<SearchResult>>) {
+export function useSearch(params: SearchParams, options?: SpwigQueryOptions<SearchResultsResponse>) {
   const client = useSpwig();
-  return useQuery<PaginatedResponse<SearchResult>, SpwigError>({
+  return useQuery<SearchResultsResponse, SpwigError>({
     queryKey: spwigKeys.search.results(params as Record<string, unknown>),
     queryFn: () => client.search.search(params),
     enabled: (params.q?.length ?? 0) >= 2,
@@ -48,11 +48,9 @@ export function useTrending(options?: SpwigQueryOptions<TrendingSearch[]>) {
 }
 
 /** Track a search result click for analytics. */
-export function useTrackSearchClick(
-  options?: SpwigMutationOptions<void, { query: string; result_id: number; result_type: string }>,
-) {
+export function useTrackSearchClick(options?: SpwigMutationOptions<void, TrackClickInput>) {
   const client = useSpwig();
-  return useMutation<void, SpwigError, { query: string; result_id: number; result_type: string }>({
+  return useMutation<void, SpwigError, TrackClickInput>({
     mutationFn: (data) => client.search.trackClick(data),
     ...options,
   });
