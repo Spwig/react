@@ -187,6 +187,30 @@ export function useRemoveVoucher() {
   });
 }
 
+/** Apply a gift card code to the cart. */
+export function useApplyGiftCard() {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<Cart, SpwigError, string>({
+    mutationFn: (code) => client.cart.applyGiftCard(code),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
+    },
+  });
+}
+
+/** Remove a previously applied gift card. */
+export function useRemoveGiftCard() {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<Cart, SpwigError, string>({
+    mutationFn: (code) => client.cart.removeGiftCard(code),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
+    },
+  });
+}
+
 /** Fetch product recommendations for an empty cart. */
 export function useEmptyCartRecommendations(options?: SpwigQueryOptions<unknown[]>) {
   const client = useSpwig();

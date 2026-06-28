@@ -71,6 +71,8 @@ export {
   useClearCart,
   useApplyVoucher,
   useRemoveVoucher,
+  useApplyGiftCard,
+  useRemoveGiftCard,
   useEmptyCartRecommendations,
 } from './hooks/use-cart.js';
 

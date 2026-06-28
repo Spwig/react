@@ -32,6 +32,7 @@ export function useSetShippingAddress(options?: SpwigMutationOptions<CheckoutSes
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: spwigKeys.checkout.session });
       queryClient.invalidateQueries({ queryKey: spwigKeys.checkout.shippingMethods });
+      queryClient.invalidateQueries({ queryKey: spwigKeys.checkout.paymentProviders });
     },
     ...options,
   });
