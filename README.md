@@ -1,5 +1,9 @@
 # @spwig/react
 
+[![Installs](https://spwig.com/badges/installs.svg)](https://spwig.com)
+[![Live stores](https://spwig.com/badges/stores.svg)](https://spwig.com)
+[![Clones (14d)](https://spwig.com/badges/clones.svg)](https://github.com/Spwig/commerce)
+
 React hooks for the [Spwig](https://spwig.io) headless eCommerce SDK. Built on [TanStack Query v5](https://tanstack.com/query/latest) for automatic caching, background refetching, and optimistic updates.
 
 ## Installation
