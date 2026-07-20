@@ -47,6 +47,7 @@ export const spwigKeys = {
   checkout: {
     all: ['checkout'] as const,
     session: ['checkout', 'session'] as const,
+    tenders: ['spwig', 'checkout', 'tenders'] as const,
     shippingMethods: ['checkout', 'shipping-methods'] as const,
     paymentProviders: ['checkout', 'payment-providers'] as const,
   },

@@ -71,8 +71,6 @@ export {
   useClearCart,
   useApplyVoucher,
   useRemoveVoucher,
-  useApplyGiftCard,
-  useRemoveGiftCard,
   useEmptyCartRecommendations,
 } from './hooks/use-cart.js';
 
@@ -488,7 +486,6 @@ export {
   useCheckGiftCardBalance as useCheckGiftCardBalanceMutation,
   useGiftCards,
   useGiftCard,
-  useRedeemGiftCard,
   useAppliedVouchers,
   useCheckVoucherEligibility,
   useCalculateVoucherDiscount,

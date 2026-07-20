@@ -122,3 +122,58 @@ export function useCompleteCheckout(options?: SpwigMutationOptions<CompletedOrde
     ...options,
   });
 }
+
+// === Tenders (gift card / store credit) — 2.0.0 ===
+//
+// A tender is money the customer already holds, applied against the post-tax
+// total. amount_due — not total_amount — is what a payment provider should be
+// asked for; when it reaches "0.00", complete the checkout WITHOUT creating a
+// payment intent. Any intent created before a tender change is stale.
+
+import type { CheckoutTenders } from '@spwig/sdk';
+
+/** Tenders held against the current checkout, and what is still due. */
+export function useCheckoutTenders(options?: SpwigQueryOptions<CheckoutTenders>) {
+  const client = useSpwig();
+  return useQuery<CheckoutTenders, SpwigError>({
+    queryKey: spwigKeys.checkout.tenders,
+    queryFn: () => client.checkout.listTenders(),
+    ...options,
+  });
+}
+
+/** Apply a gift card as payment. Holds only; nothing is debited until payment confirms. */
+export function useAddGiftCardTender() {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<CheckoutTenders, SpwigError, string>({
+    mutationFn: (code) => client.checkout.addGiftCardTender(code),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.checkout.all });
+    },
+  });
+}
+
+/** Apply the signed-in customer's wallet balance as payment. Guests receive 403. */
+export function useAddWalletTender() {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<CheckoutTenders, SpwigError, void>({
+    mutationFn: () => client.checkout.addWalletTender(),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.checkout.all });
+    },
+  });
+}
+
+/** Release a tender hold. amount_due rises accordingly. */
+export function useRemoveTender() {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<CheckoutTenders, SpwigError, string>({
+    mutationFn: (tenderId) => client.checkout.removeTender(tenderId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.checkout.all });
+    },
+  });
+}

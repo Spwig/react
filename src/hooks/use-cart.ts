@@ -187,29 +187,10 @@ export function useRemoveVoucher() {
   });
 }
 
-/** Apply a gift card code to the cart. */
-export function useApplyGiftCard() {
-  const client = useSpwig();
-  const queryClient = useQueryClient();
-  return useMutation<Cart, SpwigError, string>({
-    mutationFn: (code) => client.cart.applyGiftCard(code),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
-    },
-  });
-}
-
-/** Remove a previously applied gift card. */
-export function useRemoveGiftCard() {
-  const client = useSpwig();
-  const queryClient = useQueryClient();
-  return useMutation<Cart, SpwigError, string>({
-    mutationFn: (code) => client.cart.removeGiftCard(code),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
-    },
-  });
-}
+// useApplyGiftCard / useRemoveGiftCard are gone (2.0.0): the endpoints they
+// wrapped were never routed server-side and 404'd on every call. Gift cards
+// are applied at CHECKOUT as payment — see useCheckoutTenders /
+// useAddGiftCardTender in use-checkout.ts.
 
 /** Fetch product recommendations for an empty cart. */
 export function useEmptyCartRecommendations(options?: SpwigQueryOptions<unknown[]>) {

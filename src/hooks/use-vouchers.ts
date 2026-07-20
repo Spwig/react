@@ -69,18 +69,6 @@ export function useGiftCard(id: number, options?: SpwigQueryOptions<GiftCard>) {
   });
 }
 
-/** Redeem a gift card. */
-export function useRedeemGiftCard() {
-  const client = useSpwig();
-  const queryClient = useQueryClient();
-  return useMutation<GiftCardRedemption, SpwigError, number>({
-    mutationFn: (id) => client.vouchers.giftCards.redeem(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: spwigKeys.vouchers.giftCards.all });
-    },
-  });
-}
-
 /** Get vouchers currently applied to the cart. */
 export function useAppliedVouchers(options?: SpwigQueryOptions<CartAppliedVoucher[]>) {
   const client = useSpwig();

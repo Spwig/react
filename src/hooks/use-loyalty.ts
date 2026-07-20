@@ -89,11 +89,14 @@ export function useEarningRules(options?: SpwigQueryOptions<EarningRule[]>) {
 }
 
 /** Redeem a loyalty reward. */
-export function useRedeemReward(options?: SpwigMutationOptions<LoyaltyRedemption, number>) {
+export function useRedeemReward(options?: SpwigMutationOptions<LoyaltyRedemption, string>) {
   const client = useSpwig();
   const queryClient = useQueryClient();
-  return useMutation<LoyaltyRedemption, SpwigError, number>({
-    mutationFn: (rewardId) => client.loyalty.redeemReward(rewardId),
+  // BREAKING (2.0.0): takes the reward's uuid string. The numeric-id version
+  // POSTed a read-only viewset and returned 405 on every call since it
+  // shipped.
+  return useMutation<LoyaltyRedemption, SpwigError, string>({
+    mutationFn: (rewardUuid) => client.loyalty.redeemReward(rewardUuid),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: spwigKeys.loyalty.all });
     },
