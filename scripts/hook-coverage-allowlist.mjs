@@ -89,11 +89,9 @@ const INTENTIONAL = [
 const DEFERRED = [
   "addressService.health",
   "admin.auth.ssoMobileAuthorize",
-  "admin.auth.ssoMobileCallback",
   "admin.auth.ssoMobileToken",
   "admin.brands.bulkCreate",
   "admin.categories.bulkCreate",
-  "admin.media.getUploadProgress",
   "admin.pages.getLinkSources",
   "admin.pages.searchProducts",
   "admin.vouchers.getRestriction",
