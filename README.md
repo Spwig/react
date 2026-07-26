@@ -470,10 +470,25 @@ const addToCart = useAddToCart();
 
 | Package | Version |
 |---------|---------|
-| `@spwig/sdk` | `>=1.3.0` |
+| `@spwig/sdk` | `^2.1.0` |
 | `@tanstack/react-query` | `>=5.0.0` |
 | `react` | `>=18.0.0` |
 | `react-dom` | `>=18.0.0` |
+
+## Testing
+
+| Command | What it checks |
+|---------|----------------|
+| `npm test` | Hook unit tests (`renderHook` + a mock client) — each hook calls the right SDK method and flows the result through React Query — **plus** the hook-coverage gate |
+| `npm run audit:hooks` | Prints every `@spwig/sdk` method that has no hook |
+
+**Hook-coverage gate.** `src/hook-coverage.test.ts` reflects over a real
+`SpwigClient` and fails the build if any SDK method has no hook wrapping it,
+unless it's recorded in `scripts/hook-coverage-allowlist.mjs` (the reviewed
+registry — e.g. the POS terminal surface and server-side webhook management are
+intentionally unhooked). Adding an SDK method without a hook, and without
+recording the decision, turns the build red. (Reflection is one level deep, so
+nested resource objects like `catalog.products.*` aren't yet policed.)
 
 ## License
 

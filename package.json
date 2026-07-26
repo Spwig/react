@@ -24,6 +24,9 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit:hooks": "node scripts/hook-coverage.mjs",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
@@ -35,10 +38,13 @@
   "devDependencies": {
     "@spwig/sdk": "file:../spwig-headless-sdk",
     "@tanstack/react-query": "^5.0.0",
+    "@testing-library/react": "^16.3.2",
     "@types/react": "^19.0.0",
+    "happy-dom": "^15.11.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "typescript": "^5.5.0"
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.9"
   },
   "keywords": [
     "spwig",
