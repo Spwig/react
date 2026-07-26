@@ -77,6 +77,7 @@ export {
 // Checkout hooks
 export {
   useCheckoutSession,
+  useSetContact,
   useSetShippingAddress,
   useSetBillingAddress,
   useShippingMethods,
@@ -85,6 +86,12 @@ export {
   useSelectPaymentMethod,
   useValidateCheckout,
   useCompleteCheckout,
+  // Tenders (gift card / store credit). Defined in 2.0.0 but never exported
+  // from the package root — unreachable until now.
+  useCheckoutTenders,
+  useAddGiftCardTender,
+  useAddWalletTender,
+  useRemoveTender,
 } from './hooks/use-checkout.js';
 
 // Order hooks
@@ -334,6 +341,7 @@ export {
   useAdminCategoryAnalytics,
   useAdminBrandAnalytics,
   useAdminComparison,
+  useAdminTraffic,
   useAdminExportReport,
 } from './hooks/use-admin-analytics.js';
 

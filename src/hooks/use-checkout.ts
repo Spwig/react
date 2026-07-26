@@ -6,6 +6,8 @@ import type {
   PaymentProvider,
   CompletedOrder,
   ValidationResult,
+  ContactInput,
+  ContactResult,
   SpwigError,
 } from '@spwig/sdk';
 import { useSpwig } from '../context.js';
@@ -19,6 +21,24 @@ export function useCheckoutSession(options?: SpwigQueryOptions<CheckoutSession>)
     queryKey: spwigKeys.checkout.session,
     queryFn: () => client.checkout.getSession(),
     staleTime: 0,
+    ...options,
+  });
+}
+
+/**
+ * Persist the customer's contact details, optionally creating and signing in
+ * an account when a `password` is supplied. Required before `complete()` for
+ * digital-only and booking-only carts, which skip the shipping step where an
+ * email would otherwise be captured.
+ */
+export function useSetContact(options?: SpwigMutationOptions<ContactResult, ContactInput>) {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<ContactResult, SpwigError, ContactInput>({
+    mutationFn: (contact) => client.checkout.setContact(contact),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.checkout.session });
+    },
     ...options,
   });
 }

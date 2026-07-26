@@ -20,6 +20,8 @@ import type {
   EnhancedComparisonResponse,
   ComparisonParams,
   AnalyticsExportParams,
+  TrafficAnalytics,
+  TrafficParams,
   BlobResponse,
   SpwigError,
 } from '@spwig/sdk';
@@ -151,6 +153,20 @@ export function useAdminComparison(
   return useQuery<EnhancedComparisonResponse, SpwigError>({
     queryKey: spwigKeys.admin.analytics.comparison(params as Record<string, unknown>),
     queryFn: () => client.admin.analytics.getComparison(params),
+    ...options,
+  });
+}
+
+/**
+ * Fetch combined web traffic analytics: visitor overview, daily trends, top
+ * pages, geographic distribution, and referrers. Reachable by a merchant API
+ * token holding the `analytics.traffic` scope.
+ */
+export function useAdminTraffic(params?: TrafficParams, options?: SpwigQueryOptions<TrafficAnalytics>) {
+  const client = useSpwig();
+  return useQuery<TrafficAnalytics, SpwigError>({
+    queryKey: spwigKeys.admin.analytics.traffic(params as Record<string, unknown>),
+    queryFn: () => client.admin.analytics.getTraffic(params),
     ...options,
   });
 }

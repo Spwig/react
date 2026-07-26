@@ -317,6 +317,7 @@ export const spwigKeys = {
       categoryAnalytics: (params?: Record<string, unknown>) => ['admin', 'analytics', 'categories', params ?? {}] as const,
       brandAnalytics: (params?: Record<string, unknown>) => ['admin', 'analytics', 'brands', params ?? {}] as const,
       comparison: (params?: Record<string, unknown>) => ['admin', 'analytics', 'comparison', params ?? {}] as const,
+      traffic: (params?: Record<string, unknown>) => ['admin', 'analytics', 'traffic', params ?? {}] as const,
     },
     orders: {
       all: ['admin', 'orders'] as const,
