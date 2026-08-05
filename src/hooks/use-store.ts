@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import type { StoreInfo, StoreContact, StoreSocial, StoreCurrency, Currency, SpwigError } from '@spwig/sdk';
+import type { StoreInfo, StoreContact, StoreSocial, StoreCurrency, Currency, SetRegionResult, SpwigError } from '@spwig/sdk';
 import { useSpwig } from '../context.js';
 import { spwigKeys } from '../query-keys.js';
 import type { SpwigQueryOptions, SpwigMutationOptions } from '../types.js';
@@ -101,6 +101,27 @@ export function useSetCurrency(options?: SpwigMutationOptions<void, string>) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: spwigKeys.store.currency });
       queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
+    },
+    ...options,
+  });
+}
+
+/**
+ * Set the shopper's ship-to region from a destination country (Spwig 1.7.1).
+ *
+ * `country` is an ISO-3166 alpha-2 code the store ships to. Invalidates the
+ * catalog (product `ships_to_region` / regional stock), cart (regional pricing),
+ * and currency (the region may switch the active currency).
+ */
+export function useSetRegion(options?: SpwigMutationOptions<SetRegionResult, string>) {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<SetRegionResult, SpwigError, string>({
+    mutationFn: (country) => client.store.setRegion(country),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.catalog.all });
+      queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
+      queryClient.invalidateQueries({ queryKey: spwigKeys.store.currency });
     },
     ...options,
   });

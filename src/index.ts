@@ -71,6 +71,7 @@ export {
   useClearCart,
   useApplyVoucher,
   useRemoveVoucher,
+  useAttachSubscriptionToken,
   useEmptyCartRecommendations,
 } from './hooks/use-cart.js';
 
@@ -143,6 +144,7 @@ export {
   useStorePaymentMethods,
   useStoreShippingInfo,
   useSetCurrency,
+  useSetRegion,
 } from './hooks/use-store.js';
 
 // Loyalty hooks
@@ -230,6 +232,7 @@ export {
   useSubscription,
   useCreateSubscription,
   useCancelSubscription,
+  useBeginSubscriptionTokenSetup,
 } from './hooks/use-subscriptions.js';
 
 // GeoIP hooks

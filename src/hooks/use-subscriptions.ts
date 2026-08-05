@@ -3,6 +3,7 @@ import type {
   SubscriptionPlan,
   Subscription,
   CreateSubscriptionInput,
+  SubscriptionSetupBundle,
   PaginatedResponse,
   PaginationParams,
   SpwigError,
@@ -79,6 +80,23 @@ export function useCancelSubscription(
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: spwigKeys.subscriptions.mine.all });
     },
+    ...options,
+  });
+}
+
+/**
+ * Begin provider-agnostic setup for a reusable subscription payment method
+ * (Spwig 1.7.1). Pass the active payment provider account UUID; the returned
+ * bundle says whether that provider supports subscriptions and carries the
+ * client params to mint a PaymentToken, which you then bind to each subscription
+ * cart line with `useAttachSubscriptionToken()`. Requires authentication.
+ */
+export function useBeginSubscriptionTokenSetup(
+  options?: SpwigMutationOptions<SubscriptionSetupBundle, string>,
+) {
+  const client = useSpwig();
+  return useMutation<SubscriptionSetupBundle, SpwigError, string>({
+    mutationFn: (providerAccountId) => client.subscriptions.beginTokenSetup(providerAccountId),
     ...options,
   });
 }

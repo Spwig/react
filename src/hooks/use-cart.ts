@@ -66,6 +66,11 @@ export function useAddToCart() {
                   unit_price: '0.00',
                   total_price: '0.00',
                   currency: previousCart.currency,
+                  is_on_sale: false,
+                  regular_total: null,
+                  pricing_tier_details: null,
+                  subscription_billing_display: null,
+                  subscription_unit_price: null,
                 },
               ],
         };
@@ -181,6 +186,29 @@ export function useRemoveVoucher() {
   const queryClient = useQueryClient();
   return useMutation<Cart, SpwigError, string>({
     mutationFn: (code) => client.cart.removeVoucher(code),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
+    },
+  });
+}
+
+/**
+ * Attach a reusable PaymentToken to a subscription cart line (Spwig 1.7.1).
+ *
+ * Mint the token with `useBeginSubscriptionTokenSetup()` /
+ * `subscriptions.beginTokenSetup()`, then bind it to each subscription line so
+ * the first cycle and renewals can be charged. Requires an authenticated shopper.
+ */
+export function useAttachSubscriptionToken() {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<
+    { success: boolean; message: string },
+    SpwigError,
+    { itemId: number; paymentTokenId: string }
+  >({
+    mutationFn: ({ itemId, paymentTokenId }) =>
+      client.cart.attachSubscriptionToken(itemId, paymentTokenId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: spwigKeys.cart.all });
     },
