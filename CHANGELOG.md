@@ -7,9 +7,7 @@ Tracks `@spwig/sdk` 2.2.0 and the Spwig **1.7.1** release. Requires
 
 **⚠️ This minor carries breaking changes** inherited from `@spwig/sdk` 2.2.0
 (sale-pricing, region availability, subscription tokens). It ships as a minor
-deliberately — the only consumers today are Spwig's own installations. There
-are **no breaking changes in the React layer itself**: every hook re-uses the
-SDK's payload types, so the breaks surface as SDK type changes, not renamed or
+deliberately. There are **no breaking changes in the React layer itself**: every hook re-uses the SDK's payload types, so the breaks surface as SDK type changes, not renamed or
 removed hooks. See the `@spwig/sdk` 2.2.0 changelog for the field-level detail
 and migration steps.
 
