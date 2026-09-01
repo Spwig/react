@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { waitFor } from '@testing-library/react';
-import { useAdminTraffic } from './use-admin-analytics.js';
+import { useAdminTraffic, useAdminAttribution } from './use-admin-analytics.js';
 import { renderSpwigHook } from '../test-utils/render-hook.js';
 
 describe('useAdminTraffic — 2.1.0', () => {
@@ -24,5 +24,24 @@ describe('useAdminTraffic — 2.1.0', () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(getTraffic).toHaveBeenCalledWith(params);
+  });
+});
+
+describe('useAdminAttribution — 2.4.0 (Spwig 1.8.0)', () => {
+  it('calls admin.analytics.getAttribution with params and returns the payload', async () => {
+    const data = {
+      active_model: 'last_touch',
+      currency: 'USD',
+      totals: { attributed: 1200, orders: 15, avg_touches: 2.3 },
+    };
+    const getAttribution = vi.fn().mockResolvedValue(data);
+    const { result } = renderSpwigHook(
+      () => useAdminAttribution({ model: 'last_touch', period: 'last_30_days' }),
+      { admin: { analytics: { getAttribution } } },
+    );
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(getAttribution).toHaveBeenCalledWith({ model: 'last_touch', period: 'last_30_days' });
+    expect(result.current.data).toEqual(data);
   });
 });

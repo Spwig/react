@@ -345,6 +345,7 @@ export {
   useAdminBrandAnalytics,
   useAdminComparison,
   useAdminTraffic,
+  useAdminAttribution,
   useAdminExportReport,
 } from './hooks/use-admin-analytics.js';
 
@@ -445,6 +446,7 @@ export {
   useAdminWallet,
   useAdminCreditWallet,
   useAdminDebitWallet,
+  useAdminAdjustWallet,
   useAdminFreezeWallet,
   useAdminTransactions,
   useAdminTransaction,

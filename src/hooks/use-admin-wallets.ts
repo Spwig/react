@@ -7,6 +7,7 @@ import type {
   AdminTransactionListParams,
   WalletCreditInput,
   WalletDebitInput,
+  WalletAdjustInput,
   SpwigError,
 } from '@spwig/sdk';
 import { useSpwig } from '../context.js';
@@ -61,6 +62,23 @@ export function useAdminDebitWallet(
     onSuccess: (_, { walletId }) => {
       queryClient.invalidateQueries({ queryKey: spwigKeys.admin.wallets.detail(walletId) });
       queryClient.invalidateQueries({ queryKey: spwigKeys.admin.wallets.transactions.all });
+    },
+    ...options,
+  });
+}
+
+/** Post a signed staff balance correction (`direction` raises or lowers the balance). */
+export function useAdminAdjustWallet(
+  options?: SpwigMutationOptions<AdminWalletTransaction, { walletId: number; data: WalletAdjustInput }>,
+) {
+  const client = useSpwig();
+  const queryClient = useQueryClient();
+  return useMutation<AdminWalletTransaction, SpwigError, { walletId: number; data: WalletAdjustInput }>({
+    mutationFn: ({ walletId, data }) => client.admin.wallets.adjust(walletId, data),
+    onSuccess: () => {
+      // An adjustment changes the balance shown in both the list and the detail
+      // (and adds a ledger row), so invalidate the whole wallets subtree.
+      queryClient.invalidateQueries({ queryKey: spwigKeys.admin.wallets.all });
     },
     ...options,
   });

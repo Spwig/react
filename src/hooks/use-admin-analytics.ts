@@ -22,6 +22,8 @@ import type {
   AnalyticsExportParams,
   TrafficAnalytics,
   TrafficParams,
+  AttributionData,
+  AttributionParams,
   BlobResponse,
   SpwigError,
 } from '@spwig/sdk';
@@ -167,6 +169,20 @@ export function useAdminTraffic(params?: TrafficParams, options?: SpwigQueryOpti
   return useQuery<TrafficAnalytics, SpwigError>({
     queryKey: spwigKeys.admin.analytics.traffic(params as Record<string, unknown>),
     queryFn: () => client.admin.analytics.getTraffic(params),
+    ...options,
+  });
+}
+
+/**
+ * Campaign Studio revenue attribution — `totals` (attributed revenue, orders,
+ * average touches) for the window, plus per-campaign and per-journey breakdowns
+ * under the selected attribution model. (Spwig 1.8.0)
+ */
+export function useAdminAttribution(params?: AttributionParams, options?: SpwigQueryOptions<AttributionData>) {
+  const client = useSpwig();
+  return useQuery<AttributionData, SpwigError>({
+    queryKey: spwigKeys.admin.analytics.attribution(params as Record<string, unknown>),
+    queryFn: () => client.admin.analytics.getAttribution(params),
     ...options,
   });
 }

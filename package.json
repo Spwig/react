@@ -1,6 +1,6 @@
 {
   "name": "@spwig/react",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "description": "React hooks for Spwig headless eCommerce SDK",
   "type": "module",
   "main": "dist/index.js",
@@ -30,7 +30,7 @@
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
-    "@spwig/sdk": "^2.2.0",
+    "@spwig/sdk": "^2.4.0",
     "@tanstack/react-query": ">=5.0.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
